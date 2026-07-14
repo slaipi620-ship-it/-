@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Geolocation</title>
+</head>
+<body>
+  <button id="btn">Получить геолокацию</button>
+
+  <script>
+    document.getElementById("btn").onclick = () => {
+      navigator.geolocation.getCurrentPosition((position) => {
+        fetch("/location", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            latitude: position.coords.latitude,
+            longitude: position.coords.longitude
+          })
+        })
+        .then(res => res.text())
+        .then(data => console.log(data));
+      });
+    };
+  </script>
+</body>
+</html>
